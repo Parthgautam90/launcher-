@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <application
         android:allowBackup="false"
+        android:icon="@drawable/crossx_icon"
+        android:roundIcon="@drawable/crossx_icon"
         android:label="CROSSX Launcher"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false">
