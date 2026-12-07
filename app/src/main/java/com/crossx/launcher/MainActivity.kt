@@ -9,7 +9,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.GridLayout
 import android.widget.LinearLayout
@@ -84,7 +83,7 @@ class MainActivity : Activity() {
             setHintTextColor(muted)
             setTextColor(white)
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             background = rounded(panel, dp(16).toFloat())
             setPadding(dp(18), 0, dp(18), 0)
         }
@@ -130,8 +129,8 @@ class MainActivity : Activity() {
         }.distinctBy { it.packageName }.sortedBy { it.label.lowercase(Locale.getDefault()) }
         val filtered = apps.filter { it.label.contains(query, true) }
         grid.removeAllViews()
-        val width = resources.displayMetrics.widthPixels - dp(44)
-        val cellWidth = width / 4
+        val availableWidth = resources.displayMetrics.widthPixels - dp(44)
+        val cellWidth = availableWidth / 4
         filtered.forEach { app ->
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -157,7 +156,7 @@ class MainActivity : Activity() {
             }
             item.addView(label, LinearLayout.LayoutParams(-1, dp(34)))
             grid.addView(item, GridLayout.LayoutParams().apply {
-                width = cellWidth
+                this.width = cellWidth
                 height = dp(94)
             })
         }
@@ -168,7 +167,10 @@ class MainActivity : Activity() {
                 textSize = 14f
                 gravity = Gravity.CENTER
             }
-            grid.addView(empty, GridLayout.LayoutParams().apply { width = width; height = dp(90) })
+            grid.addView(empty, GridLayout.LayoutParams().apply {
+                this.width = availableWidth
+                height = dp(90)
+            })
         }
     }
 
